@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-deaddrop-bg: #0a0a0a;
+  --color-deaddrop-surface: rgba(255, 255, 255, 0.03);
+  --color-deaddrop-surface-hover: rgba(255, 255, 255, 0.08);
+  --color-deaddrop-border: rgba(255, 255, 255, 0.1);
+  --color-deaddrop-text: #e5e5e5;
+  --color-deaddrop-text-muted: #a3a3a3;
+  --font-mono: 'JetBrains Mono', 'Space Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-deaddrop-bg text-deaddrop-text font-mono antialiased;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.03), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.02), transparent 25%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-white;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-deaddrop-surface backdrop-blur-md border border-deaddrop-border rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300;
+  }
+  
+  .glass-panel:hover {
+    @apply bg-deaddrop-surface-hover border-[rgba(255,255,255,0.2)] shadow-[0_8px_40px_rgba(0,0,0,0.8)];
+  }
+
+  .glass-button {
+    @apply bg-deaddrop-surface backdrop-blur-sm border border-deaddrop-border rounded px-6 py-2 text-sm font-bold uppercase tracking-widest text-deaddrop-text transition-all duration-300 cursor-pointer;
+  }
+
+  .glass-button:hover {
+    @apply bg-white text-black border-white shadow-[0_0_15px_rgba(255,255,255,0.3)];
+  }
+
+  .glass-input {
+    @apply w-full bg-deaddrop-surface backdrop-blur-sm border border-deaddrop-border rounded px-4 py-3 text-deaddrop-text focus:outline-none focus:border-[rgba(255,255,255,0.4)] focus:bg-[rgba(255,255,255,0.05)] transition-all duration-300;
+  }
+  
+  .glass-badge {
+    @apply inline-block bg-[rgba(255,255,255,0.1)] border border-[rgba(255,255,255,0.2)] rounded-full px-3 py-1 text-xs font-semibold tracking-wide text-white;
+  }
+
+  /* Glitch effect on hover for main title */
+  .glitch-hover:hover {
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+  }
+
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+    100% {
+      transform: translate(0);
+    }
+  }
+}
