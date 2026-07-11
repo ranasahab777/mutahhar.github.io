@@ -8,7 +8,7 @@ function App() {
       <header className="flex flex-col items-start gap-4">
         <div className="glass-badge mb-2">SYSTEM.INITIALIZED</div>
         <h1 className="text-4xl md:text-6xl uppercase glitch-hover cursor-default">
-          Rana Mutahhir
+          Rana Mutahhar
         </h1>
         <p className="text-xl md:text-2xl text-deaddrop-text-muted font-bold">
           Cybersecurity Researcher <span className="opacity-50">|</span> Developer <span className="opacity-50">|</span> DevSecOps Enthusiast
